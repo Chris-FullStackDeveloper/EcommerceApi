@@ -73,5 +73,17 @@ namespace EcommerceApi.Controllers
                 return NotFound();
             return Ok(prod);
         }
+
+        [HttpPost]
+
+        public ActionResult<Product> AddProduct(Product newProduct)
+        {
+            if (newProduct is null)
+                return BadRequest();
+
+            newProduct.Id = products.Max(g => g.Id) + 1;
+            products.Add(newProduct);
+            return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id}, newProduct);
+        }
     }
 }
