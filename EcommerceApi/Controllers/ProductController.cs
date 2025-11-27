@@ -65,7 +65,7 @@ namespace EcommerceApi.Controllers
         }
 
         [HttpGet("{id}")]
-        
+
         public ActionResult<Product> GetProductById(int id)
         {
             var prod = products.FirstOrDefault(g => g.Id == id);
@@ -83,7 +83,31 @@ namespace EcommerceApi.Controllers
 
             newProduct.Id = products.Max(g => g.Id) + 1;
             products.Add(newProduct);
-            return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id}, newProduct);
+            return CreatedAtAction(nameof(GetProductById), new { id = newProduct.Id }, newProduct);
+        }
+
+        [HttpPut("{id}")]
+        public IActionResult UpdateProduct(int id, Product updateProduct)
+        {
+            var prod = products.FirstOrDefault(g => g.Id == id);
+            if (prod is null)
+                return NotFound();
+            prod.Name = updateProduct.Name;
+            prod.Price = updateProduct.Price;
+            prod.Type = updateProduct.Type;
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public IActionResult DeleteProduct(int id)
+        {
+            var prod = products.FirstOrDefault(p => p.Id == id);
+            if (prod is null)
+                return NotFound();
+
+            products.Remove(prod);
+            return NoContent();
         }
     }
 }
